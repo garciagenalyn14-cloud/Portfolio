@@ -1,0 +1,281 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Genalyn Garcia — Job Portfolio</title>
+  <meta name="description" content="Professional portfolio of Genalyn Garcia — Customer Service, Sales, and Technical Support (BPO)." />
+  <meta name="color-scheme" content="light only">
+
+  <!-- ====== FONTS ====== -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+
+  <!-- ====== BASE STYLES (no frameworks) ====== -->
+  <style>
+    :root {
+      --bg: #f7f9fc;
+      --card: #ffffff;
+      --ink: #0f172a;          /* slate-900 */
+      --muted: #475569;        /* slate-600 */
+      --brand: #1e3a8a;        /* blue-900 */
+      --brand-2: #c2b59b;      /* beige accent */
+      --ring: rgba(30, 58, 138, .25);
+      --border: #e2e8f0;       /* slate-200 */
+    }
+    * { box-sizing: border-box; }
+    html, body { height: 100%; }
+    body {
+      margin: 0; font-family: Inter, system-ui, -apple-system, Segoe UI, Roboto, Arial, Noto Sans, "Apple Color Emoji", "Segoe UI Emoji";
+      color: var(--ink); background: linear-gradient(180deg, var(--bg), #fff 300px);
+    }
+    a { color: var(--brand); text-decoration: none; }
+    a:hover { text-decoration: underline; }
+    .container { width: min(1100px, 92vw); margin: 0 auto; }
+    .nav { position: sticky; top: 0; backdrop-filter: saturate(1.2) blur(6px); background: rgba(255,255,255,.75); border-bottom: 1px solid var(--border); z-index: 50; }
+    .nav-inner { display: flex; align-items: center; justify-content: space-between; padding: .8rem 0; }
+    .brand { display:flex; gap:.7rem; align-items:center; font-weight:700; letter-spacing:.3px; }
+    .brand-badge { width:34px; height:34px; border-radius:10px; background: linear-gradient(135deg, var(--brand), #3b82f6); display:grid; place-items:center; color:#fff; box-shadow: 0 6px 18px rgba(30,58,138,.25); }
+    .nav a.btn { border:1px solid var(--brand); color:#fff; background: var(--brand); padding:.55rem .9rem; border-radius:12px; font-weight:600; box-shadow:0 8px 18px var(--ring); transition: transform .08s ease; }
+    .nav a.btn:hover { text-decoration:none; transform: translateY(-1px); }
+
+    header.hero { padding: 6rem 0 3rem; }
+    .hero-grid { display:grid; grid-template-columns: 1.05fr .95fr; gap: 2.2rem; align-items:center; }
+    .pill { display:inline-flex; gap:.5rem; align-items:center; padding:.35rem .6rem; border:1px solid var(--border); border-radius:999px; color:var(--muted); background:#fff; font-size:.85rem }
+    .title { font-size: clamp(1.9rem, 3vw + .8rem, 3rem); line-height:1.15; margin:.8rem 0; letter-spacing:.2px }
+    .subtitle { color: var(--muted); font-size: 1.05rem; max-width: 60ch; }
+    .cta-row { display:flex; gap:.8rem; margin-top:1.2rem }
+    .btn { display:inline-flex; align-items:center; gap:.5rem; border-radius:12px; padding:.75rem 1rem; border:1px solid var(--border); background:#fff; font-weight:600 }
+    .btn.primary { background: var(--brand); color:#fff; border-color: var(--brand); box-shadow: 0 8px 26px var(--ring); }
+    .btn.ghost { background:#fff; color: var(--ink); }
+    .hero-card { background: var(--card); border:1px solid var(--border); border-radius:22px; padding:1.2rem; box-shadow: 0 20px 40px rgba(2,6,23,.06); }
+    .hero-card h3 { margin:.2rem 0 .2rem; }
+    .hero-kpis { display:grid; grid-template-columns: repeat(3, 1fr); gap: .6rem; margin-top:.8rem }
+    .kpi { background:#f8fafc; border:1px solid var(--border); border-radius:16px; padding: .9rem; text-align:center }
+    .kpi b { font-size:1.25rem; display:block }
+
+    section { padding: 2.6rem 0; }
+    .cards { display:grid; grid-template-columns: repeat(12, 1fr); gap: 1rem; }
+    .card { grid-column: span 12; background: var(--card); border:1px solid var(--border); border-radius:20px; padding:1.2rem; box-shadow:0 10px 24px rgba(2,6,23,.04); }
+    .card h3 { margin: .2rem 0 1rem; }
+    .split { display:grid; grid-template-columns: 1fr 1fr; gap: 1rem; }
+
+    /* Lists */
+    ul.clean { list-style: none; padding: 0; margin: 0; }
+    ul.clean li { padding-left: 1.2rem; position: relative; margin:.5rem 0; color: var(--muted); }
+    ul.clean li::before { content: ""; width:8px; height:8px; border-radius:999px; background: var(--brand-2); position:absolute; left:.2rem; top:.7rem }
+
+    /* Experience timeline */
+    .timeline { position: relative; padding-left: 1rem; }
+    .timeline::before { content: ""; position:absolute; left: 10px; top: 0; bottom: 0; width: 2px; background: linear-gradient(180deg, var(--brand-2), var(--border)); }
+    .role { position: relative; margin: 1rem 0 1.2rem; padding-left: 1.6rem; }
+    .role::before { content: ""; position:absolute; left: 5px; top: .5rem; width: 12px; height: 12px; background: var(--brand); border:2px solid #fff; border-radius: 999px; box-shadow: 0 0 0 2px var(--brand-2); }
+    .role h4 { margin:.1rem 0; }
+    .role .meta { color: var(--muted); font-size:.95rem }
+
+    /* Footer */
+    footer { border-top: 1px solid var(--border); padding: 2rem 0; color: var(--muted) }
+
+    /* Buttons & utilities */
+    .chip { display:inline-block; padding:.4rem .6rem; border-radius:999px; border:1px solid var(--border); background:#fff; margin:.25rem .35rem .25rem 0; font-size:.9rem }
+    .nowrap { white-space: nowrap; }
+
+    /* Responsive */
+    @media (max-width: 900px) {
+      .hero-grid { grid-template-columns: 1fr; }
+      .split { grid-template-columns: 1fr; }
+    }
+
+    /* Print (for PDF-style export) */
+    @media print {
+      .nav, .cta-row, .btn, .hero-kpis { display: none !important; }
+      body { background: #fff; }
+      section { padding: 1rem 0; }
+      .card { box-shadow: none; border-color: #ddd; }
+    }
+  </style>
+
+  <!-- ====== STRUCTURED DATA ====== -->
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "Person",
+    "name": "Genalyn Garcia",
+    "jobTitle": "Customer Service / Sales / Technical Support (BPO)",
+    "url": "",
+    "email": "",
+    "sameAs": [""],
+    "knowsAbout": [
+      "Customer Service",
+      "Sales Support",
+      "Technical Support",
+      "Call Center Operations",
+      "CRM (Zendesk/Salesforce)",
+      "Ticketing & Escalations",
+      "Order Management"
+    ]
+  }
+  </script>
+</head>
+
+<body>
+  <!-- ====== NAV ====== -->
+  <nav class="nav" aria-label="Primary">
+    <div class="container nav-inner">
+      <div class="brand" aria-label="Site title">
+        <div class="brand-badge" aria-hidden="true">GG</div>
+        <span>Genalyn Garcia</span>
+      </div>
+      <div>
+        <a class="btn" href="#contact">Contact</a>
+      </div>
+    </div>
+  </nav>
+
+  <!-- ====== HERO ====== -->
+  <header class="hero">
+    <div class="container hero-grid">
+      <div>
+        <span class="pill" aria-label="Professional summary tag">Open to Work</span>
+        <h1 class="title">Customer Service • Sales • Technical Support (BPO)</h1>
+        <p class="subtitle">
+          Since 2016, I’ve supported telco and e‑commerce accounts as a Customer Service and Technical Support Representative, and handled a sales account (Man Crates). I’m focused on resolving issues fast, keeping CSAT high, and communicating clearly.
+        </p>
+        <div class="cta-row">
+          <!-- TODO: Replace the link with your actual resume PDF path (e.g., assets/Genalyn-Garcia-Resume.pdf) -->
+          <a class="btn primary" href="assets/Genalyn-Garcia-Resume.pdf" target="_blank" rel="noopener">Download Résumé (PDF)</a>
+          <a class="btn ghost" href="#experience">View Experience</a>
+        </div>
+        <div class="hero-kpis" aria-label="Key highlights">
+          <div class="kpi"><b>8+ yrs</b><span>Industry Experience</span></div>
+          <div class="kpi"><b>CSAT 90%+</b><span>Consistent Scores</span></div>
+          <div class="kpi"><b>Telco & Sales</b><span>Multi‑Account Exposure</span></div>
+        </div>
+      </div>
+      <div>
+        <div class="hero-card" role="region" aria-label="Core skills">
+          <h3>Core Skills</h3>
+          <div>
+            <span class="chip">Customer Support (Voice/Chat/Email)</span>
+            <span class="chip">Sales Support & Upselling</span>
+            <span class="chip">Technical Troubleshooting (Telco)</span>
+            <span class="chip">CRM: Zendesk, Salesforce</span>
+            <span class="chip">Knowledge Base & Ticketing</span>
+            <span class="chip">Order & Returns Management</span>
+            <span class="chip">Escalations & De‑escalation</span>
+            <span class="chip">QA & Process Adherence</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <!-- ====== EXPERIENCE ====== -->
+  <section id="experience" aria-labelledby="exp-title">
+    <div class="container">
+      <div class="cards">
+        <article class="card" style="grid-column:span 7" aria-label="Experience timeline">
+          <h3 id="exp-title">Experience</h3>
+          <div class="timeline">
+            <div class="role">
+              <h4>Customer Service & Technical Support Representative — Telco Account</h4>
+              <div class="meta">2016 – 2022 · BPO Companies (Philippines)</div>
+              <ul class="clean">
+                <li>Resolved billing, connectivity, and device issues; documented cases and follow‑ups in CRM.</li>
+                <li>Handled escalations and coordinated with back‑office/field teams to complete service requests.</li>
+                <li>Maintained <span class="nowrap">AHT/QA</span> targets and >90% customer satisfaction.</li>
+              </ul>
+            </div>
+
+            <div class="role">
+              <h4>Sales Support Representative — Man Crates (E‑commerce)</h4>
+              <div class="meta">2022 – 2024 · BPO (Remote/On‑site)</div>
+              <ul class="clean">
+                <li>Managed orders, product inquiries, and gift customizations; processed returns/exchanges.</li>
+                <li>Recommended products and assisted in checkout; contributed to conversion/upsell results.</li>
+                <li>Collaborated with team leads on process improvements and FAQ content.</li>
+              </ul>
+            </div>
+
+            <div class="role">
+              <h4>Customer Service Representative — Various Accounts</h4>
+              <div class="meta">2024 – Present</div>
+              <ul class="clean">
+                <li>Providing multi‑channel customer support with emphasis on empathy and first‑contact resolution.</li>
+                <li>Training new team members on ticket hygiene and macros/templates.</li>
+              </ul>
+            </div>
+          </div>
+        </article>
+
+        <aside class="card" style="grid-column:span 5" aria-label="Highlights & tools">
+          <h3>Highlights</h3>
+          <ul class="clean">
+            <li>Consistently achieved 90%+ CSAT and exceeded QA targets.</li>
+            <li>Strong de‑escalation and empathy in high‑pressure situations.</li>
+            <li>Comfortable with SOPs, macros, and knowledge base maintenance.</li>
+          </ul>
+          <h3 style="margin-top:1rem">Tools</h3>
+          <ul class="clean">
+            <li>Zendesk, Salesforce, Freshdesk</li>
+            <li>Google Workspace, MS Office</li>
+            <li>Dialers/ACD, Call Recording, QA dashboards</li>
+          </ul>
+        </aside>
+      </div>
+    </div>
+  </section>
+
+  <!-- ====== PROJECTS / SAMPLES ====== -->
+  <section id="portfolio" aria-labelledby="work-title">
+    <div class="container">
+      <article class="card" aria-label="Portfolio samples">
+        <h3 id="work-title">Sample Work & Case Notes</h3>
+        <div class="split">
+          <div>
+            <h4>Telco Troubleshooting Flow</h4>
+            <ul class="clean">
+              <li>Diagnosed no‑signal complaint → guided device reset → verified tower outage → created field ticket.</li>
+              <li>Documented steps, ETA, and follow‑up commitment; closed with satisfaction survey.</li>
+            </ul>
+          </div>
+          <div>
+            <h4>E‑commerce Order Resolution</h4>
+            <ul class="clean">
+              <li>Addressed delayed shipment → offered replacement or refund → coordinated with warehouse.</li>
+              <li>Followed up proactively and confirmed delivery; recorded learnings for FAQ update.</li>
+            </ul>
+          </div>
+        </div>
+      </article>
+    </div>
+  </section>
+
+  <!-- ====== CONTACT ====== -->
+  <section id="contact" aria-labelledby="contact-title">
+    <div class="container">
+      <div class="card">
+        <h3 id="contact-title">Contact</h3>
+        <p class="subtitle">I’m available for Customer Service, Sales Support, and Technical Support roles.</p>
+        <div class="cta-row">
+          <!-- TODO: Replace with your real email and LinkedIn URL -->
+          <a class="btn primary" href="mailto:your.email@example.com">Email Me</a>
+          <a class="btn ghost" href="https://www.linkedin.com/in/your-profile" target="_blank" rel="noopener">LinkedIn</a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <footer>
+    <div class="container">
+      <small>© <span id="y"></span> Genalyn Garcia • Manila, Philippines</small>
+    </div>
+  </footer>
+
+  <script>
+    // Current year for footer
+    document.getElementById('y').textContent = new Date().getFullYear();
+  </script>
+</body>
+</html>
